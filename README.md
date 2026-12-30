@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Clinic Booking API
 
-## Getting Started
+API for Dr. Rana's dental clinic in Jounieh. It prevents double bookings.
 
-First, run the development server:
+## Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000/api/appointments
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Endpoints
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Method | URL | What it does | Success |
+|---|---|---|---|
+| GET | /api/appointments | List all | 200 |
+| POST | /api/appointments | Book a new one | 201 |
+| GET | /api/appointments/[id] | Show one | 200 |
+| PATCH | /api/appointments/[id] | Change the status | 200 |
+| DELETE | /api/appointments/[id] | Remove it | 204 |
 
-## Learn More
+Errors: 400 missing or invalid field, 404 ID not found, 409 slot taken.
 
-To learn more about Next.js, take a look at the following resources:
+## Example body for POST
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```json
+{ "patient": "Rami Khoury", "service": "Checkup", "date": "2027-01-06", "time": "09:00" }
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- No database. Data is kept in `lib/appointments.ts` and resets on restart.
+- A cancelled appointment does not block its slot.
